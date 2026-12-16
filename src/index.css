@@ -13,7 +13,7 @@
   font-display: swap;
 }
 
-:root { --serif: 'Newsreader', Georgia, 'Times New Roman', serif; }
+:root { --serif: 'Newsreader', 'Noto Serif KR', Georgia, 'Times New Roman', serif; }
 body { font-family: var(--serif); }
 
 html, body, #root { margin: 0; height: 100%; background: #faf6ec; }
@@ -50,18 +50,71 @@ html, body, #root { margin: 0; height: 100%; background: #faf6ec; }
 }
 .content {
   pointer-events: auto;
-  width: min(640px, 100%);
-  padding: 40px 44px;
+  width: min(560px, 100%);
+  padding: 36px 40px;
   box-sizing: border-box;
   border-radius: 12px;
   /* Only the background is translucent. Text is a separate, fully opaque colour. */
   background: rgba(255, 255, 255, 0.5);
   color: #1d2636;
   font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.55;
+  position: relative;
+  overflow: hidden;
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.content h1 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
-.content .subtitle { margin: 0 0 20px; font-size: 1.125rem; color: #3b4a66; }
-.content p { margin: 0 0 1em; }
-.content p:last-child { margin-bottom: 0; }
+.content, .content * { word-break: keep-all; overflow-wrap: break-word; } /* Korean wraps at word boundaries */
+
+/* Language toggle: top-right of the panel */
+.lang { position: absolute; top: 14px; right: 18px; display: flex; gap: 6px; font-size: 13px; color: #3b4a66; }
+.lang button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  opacity: 0.5; transition: opacity 200ms ease;
+}
+.lang button:hover { opacity: 0.85; }
+.lang button.on { opacity: 1; font-weight: 600; cursor: default; }
+
+/* Content cross-fade on language change */
+.swap { transition: opacity 220ms ease, transform 220ms ease; }
+.swap.out { opacity: 0; transform: translateY(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .content, .swap, .lang button { transition: none; }
+}
+:where(.content) :where(h1, h2, p) { margin: 0; } /* :where() = zero specificity, so the class margins below win */
+
+/* Name (20px) and role (16px) */
+.name { font-size: 20px; font-weight: 600; }
+.role { font-size: 16px; margin-top: 2px; color: #3b4a66; }
+.company { color: #0f62fe; font-weight: 600; } /* IBM Blue */
+
+/* Links: plain text, underlined on hover */
+.links { display: flex; flex-wrap: wrap; gap: 16px; margin: 14px 0 24px; }
+.pill {
+  font-size: 16px;
+  color: inherit;
+  text-decoration: none;
+  /* The underline is a background line that grows from left to right on hover. */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  /* Links are flex items, so they inherit the roomy body line-height; tighten it so the line hugs the text. */
+  line-height: 1.15;
+  padding-bottom: 0;
+  transition: background-size 300ms ease;
+}
+.pill:hover, .pill:focus-visible { background-size: 100% 1px; }
+
+/* Section labels (16px) and bodies (14px) */
+.label { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.body { font-size: 14px; margin-bottom: 36px; }
+.content .body:last-child,
+.content .body:has(+ .back) { margin-bottom: 0; } /* no gap before "← back" */
+
+/* Previous experience */
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.job-title { font-size: 14px; font-weight: 400; }
+.job-desc { font-size: 14px; font-style: italic; margin-top: 2px; }
+
+.back { display: inline-block; margin-top: 18px; font-size: 14px; color: #3b4a66; text-decoration: none; }
+.back:hover { text-decoration: underline; }
