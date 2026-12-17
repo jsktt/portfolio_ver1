@@ -33,7 +33,7 @@ export const COPY: Record<Lang, Copy> = {
       {
         role: 'Graduate',
         company: 'Hyundai Bootcamp',
-        desc: 'Learned Java and Spring Boot and built E2E web applications. ',
+        desc: 'Learned Java based framework; Spring Boot, and built E2E web applications. ',
       },
       {
         role: 'Undergraduate Research Assistant',
@@ -43,8 +43,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
   },
   kr: {
-    name: '반가워요, 저는 김준성입니다!', // placeholder greeting, edit freely
-    bio: '버지니아텍에서 Controlled Robotics and Autonomy를 전공했습니다. 현재 관심있는 분야는 데이터 플랫폼과 ML Ops입니다.',
+    name: '안녕하세요, 김준성입니다', // placeholder greeting, edit freely
+    bio: 'Virginia Tech에서 Controlled Robotics and Autonomy를 전공했습니다. 현재 관심있는 분야는 데이터 플랫폼과 ML Ops입니다.',
     prev: [
       {
         role: '수료생',
